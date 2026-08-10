@@ -126,19 +126,28 @@ canvas#axes{position:absolute;right:14px;bottom:14px;width:88px;height:88px;bord
 /* ── Controls collapse — only hides panels INSIDE header, grid/canvas untouched ── */
 .panels-hidden .view-row,
 .panels-hidden .cal-panel,
-.panels-hidden .status-badge,
-.panels-hidden h1{
+.panels-hidden .status-badge{
   display:none !important;
 }
-/* Position (WL/BL/FD/Go) box always stays visible — it's the finder */
-/* Tighten header padding when panels are gone */
-header.panels-hidden{
-  padding-top:5px;
-  padding-bottom:5px;
-}
-/* ── CLEAN VERSION: no Show Controls button, no Info box ── */
+/* ── CLEAN kiosk view: no controls toggle, no info HUD ── */
 #ctrlToggleBtn{display:none !important;}
 #hudWrap{display:none !important;}
+/* Header = centered B737 title + Position finder, responsive for phones/tablets */
+header.panels-hidden{
+  padding:6px 10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px 14px;
+}
+header.panels-hidden h1{ font-size:15px; }
+.coord-panel{ flex:0 1 auto; flex-wrap:wrap; justify-content:center; }
+@media (max-width:680px){
+  header.panels-hidden{ flex-direction:column; gap:5px; }
+  header.panels-hidden h1{ font-size:14px; }
+  .coord-panel{ width:calc(100% - 4px); gap:5px 6px; padding:6px 8px; }
+  .coord-panel .coord-title{ width:100%; text-align:center; }
+  .coord-panel input{ font-size:16px !important; }   /* 16px stops iOS zoom-on-focus */
+}
 </style>
 </head>
 <body>
